@@ -67,10 +67,6 @@ impl<T> LinkedList<T> {
         t.value
     }
 
-    pub fn insert_prev(&mut self, id: Id, value: T) -> Id {
-        unimplemented!()
-    }
-
     pub fn insert_next(&mut self, id: Id, value: T) -> Id {
         assert!(id != Self::TAIL && id < self.m.len());
         let aid = id;
