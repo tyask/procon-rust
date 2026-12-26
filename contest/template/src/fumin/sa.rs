@@ -293,8 +293,11 @@ mod tests {
         assert!(an.update_delta(1, 0.0));
         assert_eq!(an.score, 1);
         let stats = an.stats();
-        assert_eq!(stats.accepted, 1);
-        assert_eq!(stats.improved, 1);
+        // 反復回数は常に記録し、受理・改善の統計は local のときだけ記録する。
+        assert_eq!(stats.iter, 1);
+        let recorded = us::from(cfg!(feature = "local"));
+        assert_eq!(stats.accepted, recorded);
+        assert_eq!(stats.improved, recorded);
     }
 
     #[test]
@@ -321,8 +324,9 @@ mod tests {
         assert!(an.update_delta(1, an.limit));
         let stats = an.stats();
         assert_eq!(stats.improved_bins.len(), M);
-        assert_eq!(stats.improved_bins.iter().sum::<us>(), 1);
-        assert_eq!(stats.improved_bins[M - 1], 1);
+        let recorded = us::from(cfg!(feature = "local"));
+        assert_eq!(stats.improved_bins.iter().sum::<us>(), recorded);
+        assert_eq!(stats.improved_bins[M - 1], recorded);
     }
 
     #[test]
