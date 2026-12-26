@@ -1,3 +1,4 @@
+// https://github.com/tyask/procon-rust.git
 #![allow(unused_imports)]
 use std::{*, collections::*, ops::*, cmp::*, iter::*};
 use proconio::{input, fastout};
